@@ -1,0 +1,2693 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5b5ce2" />
+    <title>The Five Senses (الحواس الخمس) | Grade 4 English</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --primary: #5be2c5;
+        --primary-dark: #0d8d82;
+        --secondary: #ffb84d;
+        --green: #25b77a;
+        --red: #ef5b68;
+        --ink: #24243a;
+        --muted: #6d6e85;
+        --bg: #f5f7ff;
+        --card: #fff;
+        --border: #e7e8f2;
+        --shadow: 0 12px 30px rgba(50, 50, 100, 0.1);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          Segoe UI,
+          Tahoma,
+          Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      button {
+        font: inherit;
+      }
+      button:focus-visible {
+        outline: 3px solid #f4b740;
+        outline-offset: 2px;
+      }
+      .topbar {
+        position: static;
+        top: 0;
+        z-index: 20;
+        height: 68px;
+        padding: 0 max(18px, calc((100vw - 1180px) / 2));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        border: 0;
+        background: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 18px;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .brand-icon {
+        font-size: 28px;
+      }
+      .teacher-name {
+        font-size: 22px;
+        color: var(--primary);
+      }
+      .top-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        border: 1px solid var(--border);
+        background: #fff;
+        cursor: pointer;
+      }
+      .screen {
+        display: none;
+        max-width: 1180px;
+        margin: auto;
+        padding: 34px 20px 110px;
+      }
+      .screen.active {
+        display: block;
+      }
+      .hero {
+        min-height: 430px;
+        border-radius: 34px;
+        padding: 45px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 25px;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary) 55%,
+          #a9f0f5
+        );
+        color: #fff;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 1.7px;
+        font-weight: 900;
+        opacity: 0.75;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 6vw, 66px);
+        line-height: 1;
+        margin: 12px 0;
+      }
+      .lead {
+        font-size: 20px;
+        opacity: 0.9;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .primary-btn,
+      .secondary-btn {
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .primary-btn {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 7px 15px rgba(91, 92, 226, 0.18);
+      }
+      .hero .primary-btn {
+        background: #fff;
+        color: var(--primary);
+      }
+      .secondary-btn {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      .primary-btn:hover,
+      .secondary-btn:hover,
+      .feature-card:hover,
+      .icon-btn:hover {
+        transform: translateY(-2px);
+      }
+      .big-btn {
+        font-size: 18px;
+        padding: 15px 24px;
+      }
+      .hero-art {
+        height: 330px;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+      .hero-center {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.22);
+        font-size: 62px;
+        box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.08);
+      }
+      .sense-orbit {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.94);
+        display: grid;
+        place-items: center;
+        font-size: 36px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        animation: float 4s ease-in-out infinite;
+      }
+      .orbit-1 {
+        top: 20px;
+        left: 30%;
+      }
+      .orbit-2 {
+        top: 38%;
+        right: 8%;
+      }
+      .orbit-3 {
+        bottom: 20px;
+        right: 28%;
+      }
+      .orbit-4 {
+        bottom: 35px;
+        left: 10%;
+      }
+      .orbit-5 {
+        top: 35%;
+        left: 3%;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-10px) rotate(3deg);
+        }
+      }
+      .progress-card,
+      .activity-card,
+      .reading-card,
+      .reading-questions,
+      .exam-intro,
+      .conversation-player,
+      .practice-panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+      .progress-card {
+        padding: 22px;
+        margin-top: 22px;
+      }
+      .progress-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .progress-head h2 {
+        margin: 4px 0 0;
+        font-size: 20px;
+      }
+      .mini-label {
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 1.4px;
+        color: var(--muted);
+      }
+      .progress-percent {
+        font-weight: 900;
+        color: var(--primary);
+      }
+      .progress-track {
+        height: 12px;
+        background: #ececff;
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 15px 0;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--primary), #6ecdea);
+        border-radius: 99px;
+        transition: 0.4s;
+      }
+      .progress-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .progress-pill {
+        font-size: 12px;
+        padding: 7px 10px;
+        border-radius: 99px;
+        background: #f4f4fb;
+        color: var(--muted);
+      }
+      .progress-pill.done {
+        background: #e3f8ef;
+        color: #147d55;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-top: 22px;
+      }
+      .feature-card {
+        min-height: 140px;
+        border: 1px solid var(--border);
+        background: #fff;
+        border-radius: 22px;
+        padding: 20px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition: 0.2s;
+      }
+      .feature-card span {
+        font-size: 32px;
+      }
+      .feature-card strong {
+        font-size: 18px;
+      }
+      .feature-card small {
+        color: var(--muted);
+      }
+      .exam-feature {
+        background: #fff7df;
+        border-color: #ffe1a2;
+      }
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+      .section-heading h2 {
+        font-size: 34px;
+        margin: 6px 0;
+      }
+      .section-heading p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .sense-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+      }
+      .sense-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 22px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .sense-card .sense-icon {
+        font-size: 50px;
+      }
+      .sense-card h3 {
+        margin: 8px 0 3px;
+        font-size: 24px;
+      }
+      .sense-card .arabic {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary);
+        direction: rtl;
+      }
+      .sense-card .pron {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 7px 0;
+      }
+      .sense-card .example {
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 12px 0;
+        min-height: 42px;
+      }
+      .speak-btn {
+        border: 0;
+        background: #eef0ff;
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 9px 13px;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .subheading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .subheading > span {
+        font-size: 30px;
+      }
+      .subheading h3 {
+        margin: 0;
+        font-size: 24px;
+      }
+      .subheading p {
+        margin: 3px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .vocab-block {
+        margin-top: 34px;
+      }
+      .vocab-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .vocab-card {
+        padding: 15px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .vocab-card strong {
+        font-size: 18px;
+      }
+      .vocab-card .v-ar {
+        direction: rtl;
+        font-weight: 700;
+      }
+      .vocab-card small {
+        color: var(--muted);
+      }
+      .activity-card {
+        padding: 24px;
+        margin-top: 34px;
+      }
+      .match-board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .match-list {
+        display: grid;
+        gap: 10px;
+      }
+      .match-item {
+        border: 2px solid var(--border);
+        background: #fafaff;
+        padding: 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        text-align: left;
+        font-weight: 800;
+      }
+      .match-item.selected {
+        border-color: var(--primary);
+        background: #eef0ff;
+      }
+      .match-item.matched {
+        border-color: var(--green);
+        background: #e5f8ef;
+        color: #147d55;
+        cursor: default;
+      }
+      .match-feedback {
+        text-align: center;
+        font-weight: 800;
+        min-height: 28px;
+        margin-top: 15px;
+      }
+      .conversation-layout {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 18px;
+      }
+      .conversation-player {
+        padding: 34px;
+        text-align: center;
+      }
+      .character-badge {
+        font-size: 65px;
+        margin: auto;
+        width: 105px;
+        height: 105px;
+        border-radius: 32px;
+        background: #f0f1ff;
+        display: grid;
+        place-items: center;
+      }
+      .speaker-role {
+        display: inline-block;
+        margin: 14px 0 6px;
+        padding: 6px 12px;
+        border-radius: 99px;
+        background: #eeeefe;
+        color: var(--primary);
+        font-weight: 900;
+      }
+      .conversation-line {
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.45;
+        max-width: 700px;
+        margin: 10px auto;
+      }
+      .translation-box {
+        background: #f8f8fc;
+        border-radius: 16px;
+        padding: 15px;
+        direction: rtl;
+        font-size: 18px;
+        color: #55576d;
+      }
+      .listen-row,
+      .step-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .step-controls {
+        align-items: center;
+      }
+      .step-controls > span {
+        font-weight: 900;
+        color: var(--muted);
+      }
+      .practice-panel {
+        padding: 24px;
+      }
+      .practice-panel h3 {
+        margin-top: 0;
+      }
+      .role-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .role-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        padding: 9px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .role-btn.active {
+        background: var(--primary);
+        color: #fff;
+      }
+      .role-lines {
+        margin-top: 18px;
+        display: grid;
+        gap: 8px;
+      }
+      .role-line {
+        padding: 12px;
+        border-radius: 13px;
+        background: #f7f7fb;
+        cursor: pointer;
+      }
+      .quiz-container {
+        max-width: 800px;
+        margin: auto;
+      }
+      .question-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+        margin-bottom: 18px;
+      }
+      .question-number {
+        color: var(--primary);
+        font-weight: 900;
+        font-size: 13px;
+      }
+      .question-text {
+        font-size: 22px;
+        font-weight: 900;
+        line-height: 1.45;
+        margin: 10px 0 20px;
+      }
+      .options {
+        display: grid;
+        gap: 10px;
+      }
+      .option {
+        width: 100%;
+        text-align: left;
+        border: 2px solid var(--border);
+        background: #fff;
+        border-radius: 14px;
+        padding: 13px 15px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .option:hover {
+        border-color: #a9aaf1;
+      }
+      .option.correct {
+        border-color: var(--green);
+        background: #e5f8ef;
+      }
+      .option.wrong {
+        border-color: var(--red);
+        background: #fff0f1;
+      }
+      .feedback {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .feedback.ok {
+        background: #e5f8ef;
+        color: #147d55;
+      }
+      .feedback.bad {
+        background: #fff0f1;
+        color: #a8313b;
+      }
+      .score-card {
+        text-align: center;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+        margin-top: 18px;
+      }
+      .score-number {
+        font-size: 50px;
+        font-weight: 950;
+        color: var(--primary);
+      }
+      .reading-card {
+        padding: 28px;
+        font-size: 20px;
+        line-height: 1.9;
+      }
+      .reading-card p {
+        margin: 0 0 16px;
+      }
+      .word {
+        border: 0;
+        background: transparent;
+        border-bottom: 2px dotted #b9b9db;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+      .reading-questions {
+        padding: 24px;
+        margin-top: 20px;
+      }
+      .revision-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+      .revision-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .revision-card .big {
+        font-size: 38px;
+      }
+      .revision-card strong {
+        display: block;
+        font-size: 20px;
+        margin: 6px 0;
+      }
+      .revision-card p {
+        margin: 4px;
+        color: var(--muted);
+      }
+      .important-box {
+        background: #fff7df;
+        border: 1px solid #ffe1a2;
+        border-radius: 24px;
+        padding: 25px;
+        margin-top: 22px;
+      }
+      .important-box li {
+        margin: 10px 0;
+        font-size: 17px;
+      }
+      .exam-intro {
+        padding: 45px;
+        text-align: center;
+        max-width: 760px;
+        margin: auto;
+      }
+      .exam-trophy {
+        font-size: 75px;
+      }
+      .exam-intro h3 {
+        font-size: 30px;
+        margin: 10px;
+      }
+      .exam-intro p {
+        color: var(--muted);
+      }
+      .exam-intro ul {
+        text-align: left;
+        max-width: 430px;
+        margin: 22px auto;
+        line-height: 1.8;
+      }
+      .exam-header {
+        position: sticky;
+        top: 68px;
+        z-index: 10;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 13px 16px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+      }
+      .timer {
+        font-weight: 950;
+        color: var(--red);
+      }
+      .exam-question {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+        margin: 12px 0;
+      }
+      .exam-question .q-text {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 13px;
+      }
+      .exam-options {
+        display: grid;
+        gap: 8px;
+      }
+      .exam-option {
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+      .exam-option label {
+        display: flex;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .submit-wrap {
+        text-align: center;
+        margin: 25px;
+      }
+      .result-banner {
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary) 55%,
+          #a9f0f5
+        );
+        color: #fff;
+        border-radius: 25px;
+        padding: 35px;
+        margin-bottom: 18px;
+      }
+      .result-banner h3 {
+        font-size: 28px;
+        margin: 5px;
+      }
+      .result-banner .big-result {
+        font-size: 48px;
+        font-weight: 950;
+      }
+      .wrong-list {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+      }
+      .wrong-item {
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+      }
+      .wrong-item:last-child {
+        border: 0;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 90px;
+        transform: translate(-50%, 20px);
+        background: #22233a;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 99px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+        z-index: 50;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        z-index: 30;
+      }
+      .bottom-nav button {
+        border: 0;
+        background: none;
+        color: #66677b;
+        min-width: 85px;
+        cursor: pointer;
+        font-weight: 800;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+      .bottom-nav button span {
+        font-size: 11px;
+      }
+      .bottom-nav button.active {
+        color: var(--primary);
+      }
+      .mini-note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .writing-box {
+        background: #fbfbff;
+        border: 1px dashed #b7b8dd;
+        border-radius: 16px;
+        padding: 16px;
+        direction: ltr;
+      }
+      .writing-box textarea {
+        width: 100%;
+        min-height: 130px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        font: inherit;
+        resize: vertical;
+      }
+      .writing-box button {
+        margin-top: 10px;
+      }
+      .writing-feedback {
+        margin-top: 10px;
+        font-weight: 800;
+      }
+      .rtl {
+        direction: rtl;
+      }
+      .pill {
+        display: inline-block;
+        background: #eeeefe;
+        color: var(--primary);
+        border-radius: 99px;
+        padding: 5px 9px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      @media (max-width: 950px) {
+        .feature-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .sense-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .vocab-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .revision-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .conversation-layout {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-art {
+          height: 260px;
+        }
+        .orbit-1 {
+          left: 25%;
+        }
+      }
+      @media (max-width: 650px) {
+        .screen {
+          padding: 22px 12px 100px;
+        }
+        .topbar {
+          height: 120px;
+          padding: 0 12px;
+        }
+        .hero {
+          padding: 28px 20px;
+          border-radius: 25px;
+        }
+        .hero h1 {
+          font-size: 42px;
+        }
+        .hero-art {
+          height: 220px;
+        }
+        .sense-orbit {
+          width: 58px;
+          height: 58px;
+          font-size: 29px;
+        }
+        .hero-center {
+          width: 85px;
+          height: 85px;
+          font-size: 48px;
+        }
+        .feature-grid,
+        .sense-grid,
+        .vocab-grid,
+        .revision-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .feature-card {
+          min-height: 125px;
+          padding: 15px;
+        }
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .section-heading h2 {
+          font-size: 28px;
+        }
+        .conversation-line {
+          font-size: 20px;
+        }
+        .reading-card {
+          font-size: 18px;
+          padding: 20px;
+        }
+        .bottom-nav button {
+          min-width: 62px;
+        }
+        .bottom-nav {
+          gap: 0;
+        }
+        .match-board {
+          grid-template-columns: 1fr;
+        }
+        .exam-header {
+          top: 68px;
+        }
+        .progress-items {
+          gap: 5px;
+        }
+      }
+      @media (max-width: 390px) {
+        .feature-grid,
+        .sense-grid,
+        .vocab-grid,
+        .revision-grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar {
+          height: 200px;
+        }
+        .hero-buttons > * {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <button class="brand" data-section="home" aria-label="Go to home">
+          <span class="brand-icon">🎓</span>
+          <span
+            >The Five Senses (الحواس الخمس) | Grade 4 English Lesson 1
+          </span>
+          <span class="teacher-name">Mr : David Zaki</span>
+        </button>
+        <div class="top-actions">
+          <button id="soundToggle" class="icon-btn" aria-label="Toggle sound">
+            🔊
+          </button>
+          <button
+            id="resetProgress"
+            class="icon-btn"
+            aria-label="Reset progress"
+            title="Reset progress"
+          >
+            ↻
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" class="screen active">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"
+                >GRADE 4 (الصف الرابع الابتدائي) • UNIT 1 (الوحدة الاولي)</span
+              >
+              <h1>🌟 The Five Senses (الحواس الخمسة)</h1>
+              <p class="lead">
+                Learn, listen, play and test yourself! (تعلم , اسمع , العب
+                واختبر نفسك )
+              </p>
+              <div class="hero-buttons">
+                <button class="primary-btn" data-section="learn">
+                  🚀 Let's Learn! (هيا نتعلم)
+                </button>
+                <button class="secondary-btn" data-section="exam">
+                  🏆 Start Final Exam (ابدا الامتحان النهائي للدرس)
+                </button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sense-orbit orbit-1">👁️</div>
+              <div class="sense-orbit orbit-2">👂</div>
+              <div class="sense-orbit orbit-3">👃</div>
+              <div class="sense-orbit orbit-4">👅</div>
+              <div class="sense-orbit orbit-5">👋</div>
+              <div class="hero-center">🧠</div>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-head">
+              <div>
+                <span class="mini-label">MY PROGRESS (تقدمي)</span>
+                <h2 id="homeProgressText">0% complete (مكتمل)</h2>
+              </div>
+              <span id="homeProgressPercent" class="progress-percent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="homeProgressBar" class="progress-fill"></div>
+            </div>
+            <div class="progress-items" id="homeProgressItems"></div>
+          </div>
+
+          <div class="feature-grid">
+            <button class="feature-card" data-section="learn">
+              <span>📚</span><strong>Learn (تعلم)</strong
+              ><small>Five senses & vocabulary (خمس حواس - المفردات)</small>
+            </button>
+            <button class="feature-card" data-section="conversation">
+              <span>🗣️</span><strong>Conversation (المحادثة)</strong
+              ><small>Let's talk about our senses (هيا نتحدث عن حواسنا)</small>
+            </button>
+            <button class="feature-card" data-section="listening">
+              <span>🎧</span><strong>Listening (الاستماع)</strong
+              ><small>Listen and choose (استمع واختر)</small>
+            </button>
+            <button class="feature-card" data-section="reading">
+              <span>📖</span><strong>Reading (القراءة)</strong
+              ><small>Read and understand (اقرا وافهم)</small>
+            </button>
+            <button class="feature-card" data-section="quiz">
+              <span>🎮</span><strong>Quiz (اختبار)</strong
+              ><small>Challenge yourself (تحدي نفسك)</small>
+            </button>
+            <button class="feature-card" data-section="revision">
+              <span>🔄</span><strong>Quick Revision (مراجعة سريعة)</strong
+              ><small>Review before the exam (راجع قبل ما تدخل الامتحان)</small>
+            </button>
+            <button class="feature-card exam-feature" data-section="exam">
+              <span>🏆</span><strong>Final Exam (اختبار الدرس النهائي)</strong
+              ><small>Show what you know (بين شطارتك)</small>
+            </button>
+          </div>
+        </section>
+
+        <section id="learn" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PART 1 (الجزء 1)</span>
+              <h2>📚 Let's Learn (هيا نتعلم)</h2>
+              <p>
+                Match each sense with the body part and action.(صلْ كل حاسة
+                بالعضو الخاص بها والفعل المناسب)
+              </p>
+            </div>
+          </div>
+          <div id="senseGrid" class="sense-grid"></div>
+          <div class="vocab-block">
+            <div class="subheading">
+              <span>🧠</span>
+              <div>
+                <h3>Key Vocabulary (لمفردات الرئيسية)</h3>
+                <p>
+                  Tap 🔊 to hear the English word. ( دوس لتسمع النطق
+                  بالانجليزية)
+                </p>
+              </div>
+            </div>
+            <div id="vocabGrid" class="vocab-grid"></div>
+          </div>
+          <div class="activity-card">
+            <div class="subheading">
+              <span>🧩</span>
+              <div>
+                <h3>Match the Sense (اختر الحاسة)</h3>
+                <p>
+                  Choose a sense, then choose its body part.(ختر حاسة، ثم اختر
+                  عضو الجسم الخاص بها)
+                </p>
+              </div>
+            </div>
+            <div id="matchGame"></div>
+          </div>
+        </section>
+
+        <section id="conversation" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PART 2 (الجزء الثاني)</span>
+              <h2>🗣️ Let's Talk About Our Senses (هيا نتحدث عن حواسنا)</h2>
+              <p>
+                Listen, read and practice the conversation. (اسمع, اقرا وتدرب
+                علي المحادثة)
+              </p>
+            </div>
+          </div>
+          <div class="conversation-layout">
+            <div class="conversation-player">
+              <div id="conversationCharacter" class="character-badge">👩‍🏫</div>
+              <span id="conversationRole" class="speaker-role">Ms. Mona</span>
+              <div id="conversationEnglish" class="conversation-line"></div>
+              <div id="conversationArabic" class="translation-box"></div>
+              <div class="listen-row">
+                <button id="conversationSpeak" class="primary-btn">
+                  🔊 Listen (استمع)
+                </button>
+                <button id="conversationStop" class="secondary-btn">
+                  ⏹ Stop (توقف)
+                </button>
+              </div>
+              <div class="step-controls">
+                <button id="convPrev" class="secondary-btn">
+                  ← Previous (السابق)
+                </button>
+                <span id="convCounter">1 / 10</span>
+                <button id="convNext" class="primary-btn">
+                  Next → (التالي)
+                </button>
+              </div>
+            </div>
+            <aside class="practice-panel">
+              <h3>🎭 Practice Mode (حالة التدريب )</h3>
+              <p>
+                Choose a character and practice their lines.(اختر شخصية وتدرب
+                على أدواره / أسطرها الكلامية)
+              </p>
+              <div id="roleButtons" class="role-buttons"></div>
+              <div id="roleLines" class="role-lines"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="listening" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PART 3 (الجزء الثالث)</span>
+              <h2>🎧 Listen and Learn (استمع وتعلم)</h2>
+              <p>
+                Listen carefully, then choose the answer. (استمع بحرص ثم اختار
+                الاجابة)
+              </p>
+            </div>
+          </div>
+          <div id="listeningQuiz" class="quiz-container"></div>
+        </section>
+
+        <section id="reading" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PART 4 (الجزء الرابع)</span>
+              <h2>📖 Reading (القراءة)</h2>
+              <p>
+                Read the text and understand the important ideas.(اقرا النص
+                وافهم الفكرة المهمة)
+              </p>
+            </div>
+            <button id="readAloud" class="primary-btn">
+              🔊 Read Aloud (قرأ بصوت عالٍ)
+            </button>
+          </div>
+          <article id="readingText" class="reading-card"></article>
+          <div class="reading-questions">
+            <h3>📝 Reading Questions (اقرا الاسئلة)</h3>
+            <div id="readingQuiz"></div>
+          </div>
+        </section>
+
+        <section id="quiz" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PART 5 (الجزء الخامس)</span>
+              <h2>🎮 Pop Quiz (اختبار سريع)</h2>
+              <p>
+                Try before you look at the answer! (جرب/حاول قبل أن تنظر إلى
+                الإجابة!)
+              </p>
+            </div>
+          </div>
+          <div id="quizContainer" class="quiz-container"></div>
+        </section>
+
+        <section id="revision" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">REVISION (مراجعة)</span>
+              <h2>🔄 Quick Revision (مراجعة سريعة)</h2>
+              <p>Everything important in one place. (كل شي مهم في مكان واحد)</p>
+            </div>
+          </div>
+          <div id="revisionContent"></div>
+        </section>
+
+        <section id="exam" class="screen">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PART 6 (الجزء السادس)</span>
+              <h2>🏆 Final Exam (الامتحان النهائي)</h2>
+              <p>
+                Take your time. Read each question carefully.(خد وقتك. اقرا كل
+                سوال بحرص)
+              </p>
+            </div>
+          </div>
+          <div id="examIntro" class="exam-intro">
+            <div class="exam-trophy">🏆</div>
+            <h3>Are you ready? (هل انت مستعد)</h3>
+            <p>
+              The exam checks vocabulary, grammar, reading, conversation and
+              listening. (الامتحان بيعرف فهمك للمفرادت والقواعد , القراءة ,
+              المحادثة والاستماع)
+            </p>
+            <ul>
+              <li>
+                40 objective questions + writing task (40 سؤالاً موضوعياً + مهمة
+                كتابية)
+              </li>
+              <li>30-minute timer (الوقت 30 دقيقة)</li>
+              <li>
+                Your best score is saved on this device (افضل نتيجة ليك ستحفظ
+                علي الجهاز)
+              </li>
+            </ul>
+            <button id="startExam" class="primary-btn big-btn">
+              🚀 Start Exam (ابدا الامتحان)
+            </button>
+          </div>
+          <div id="examArea" class="hidden"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button data-section="home">🏠<span>Home (الرئيسية)</span></button>
+        <button data-section="learn">📚<span>Learn (تعلم)</span></button>
+        <button data-section="conversation">🗣️<span>Talk (تحدث)</span></button>
+        <button data-section="quiz">🎮<span>Quiz (اسئلة)</span></button>
+        <button data-section="exam">🏆<span>Exam (امتحان)</span></button>
+      </nav>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script>
+      const stateKey = "fiveSensesGrade4ProgressV1";
+      const defaultState = {
+        completed: {
+          learn: false,
+          conversation: false,
+          listening: false,
+          reading: false,
+          quiz: false,
+        },
+        quizScore: 0,
+        examScore: null,
+        bestExam: 0,
+        sound: true,
+      };
+      let state =
+        JSON.parse(localStorage.getItem(stateKey) || "null") ||
+        structuredClone(defaultState);
+
+      const senses = [
+        {
+          name: "Sight",
+          icon: "👁️",
+          pron: "/saɪt/",
+          arabic: "حاسة الإبصار",
+          body: "eyes",
+          action: "see",
+          example: "We see with our eyes.",
+          exampleAr: "نحن نري باعيننا",
+        },
+        {
+          name: "Hearing",
+          icon: "👂",
+          pron: "/ˈhɪərɪŋ/",
+          arabic: "حاسة السمع",
+          body: "ears",
+          action: "hear",
+          example: "We hear with our ears.",
+          exampleAr: "نحن نسمع باذاننا",
+        },
+        {
+          name: "Touch",
+          icon: "👋",
+          pron: "/tʌtʃ/",
+          arabic: "حاسة اللمس",
+          body: "hands",
+          action: "touch",
+          example: "We touch with our hands.",
+          exampleAr: "نحن نلمس بايدينا",
+        },
+        {
+          name: "Taste",
+          icon: "👅",
+          pron: "/teɪst/",
+          arabic: "حاسة التذوق",
+          body: "tongue",
+          action: "taste",
+          example: "We taste with our tongue.",
+          exampleAr: "نحن نتذوق بلساننا",
+        },
+        {
+          name: "Smell",
+          icon: "👃",
+          pron: "/smel/",
+          arabic: "حاسة الشم",
+          body: "nose",
+          action: "smell",
+          example: "We smell with our nose.",
+          exampleAr: "نحن نشم بانفنا",
+        },
+      ];
+
+      const vocabulary = [
+        [
+          "taste",
+          "/teɪst/",
+          "حاسة التذوق / يتذوق",
+          "I taste delicious food with my tongue.",
+          "أنا أتذوق طعاماً لذيذاً بلساني.",
+        ],
+        [
+          "hearing",
+          "/ˈhɪərɪŋ/",
+          "حاسة السمع",
+          "Hearing helps us hear sounds.",
+          "السمع يساعدنا على سماع الأصوات.",
+        ],
+        [
+          "touch",
+          "/tʌtʃ/",
+          "حاسة اللمس / يلمس",
+          "I touch soft things with my hands.",
+          "أنا ألمس أشياء ناعمة بيدي.",
+        ],
+        [
+          "sight",
+          "/saɪt/",
+          "حاسة الإبصار",
+          "Sight helps us see colors.",
+          "الإبصار يساعدنا على رؤية الألوان.",
+        ],
+        [
+          "smell",
+          "/smel/",
+          "حاسة الشم / يشم",
+          "I smell flowers with my nose.",
+          "أنا أشم الزهور بأنفي.",
+        ],
+        [
+          "tongue",
+          "/tʌŋ/",
+          "لسان",
+          "My tongue helps me taste.",
+          "لساني يساعدني على التذوق.",
+        ],
+        [
+          "eyes",
+          "/aɪz/",
+          "أعين / عيون",
+          "I see with my eyes.",
+          "أنا أرى بعيني.",
+        ],
+        ["ears", "/ɪrz/", "آذان", "I hear with my ears.", "أنا أسمع بأذني."],
+        ["nose", "/noʊz/", "أنف", "I smell with my nose.", "أنا أشم بأنفي."],
+        [
+          "hands",
+          "/hændz/",
+          "أيدٍ / أيدي",
+          "I touch with my hands.",
+          "أنا ألمس بيدي.",
+        ],
+        [
+          "smoke",
+          "/smoʊk/",
+          "دخان",
+          "We can smell smoke.",
+          "يمكننا شم رائحة الدخان.",
+        ],
+        ["fire", "/faɪər/", "حريق / نار", "There is a fire.", "هناك حريق."],
+        ["soft", "/sɔːft/", "ناعم / لين", "The toy is soft.", "اللعبة ناعمة."],
+        [
+          "colorful",
+          "/ˈkʌlərfəl/",
+          "ملوّن",
+          "The butterflies are colorful.",
+          "الفراشات ملونة.",
+        ],
+        [
+          "voices",
+          "/ˈvɔɪsɪz/",
+          "أصوات بشرية",
+          "I hear voices.",
+          "أنا أسمع أصواتاً.",
+        ],
+        [
+          "noise",
+          "/nɔɪz/",
+          "ضوضاء",
+          "I hear a loud noise.",
+          "أنا أسمع ضوضاء عالية.",
+        ],
+        [
+          "butterflies",
+          "/ˈbʌtərflaɪz/",
+          "فراشات",
+          "I see colorful butterflies.",
+          "أنا أرى فراشات ملونة.",
+        ],
+        [
+          "excellent",
+          "/ˈeksələnt/",
+          "رائع / ممتاز",
+          "Excellent, Salma!",
+          "ممتاز يا سلمى!",
+        ],
+        [
+          "delicious",
+          "/dɪˈlɪʃəs/",
+          "لذيذ الطعم",
+          "The food is delicious.",
+          "الطعام لذيذ.",
+        ],
+        [
+          "flowers",
+          "/ˈflaʊərz/",
+          "زهور",
+          "I smell flowers.",
+          "أنا أشم الزهور.",
+        ],
+        [
+          "garden",
+          "/ˈɡɑːrdən/",
+          "حديقة",
+          "We are in the school garden.",
+          "نحن في حديقة المدرسة.",
+        ],
+        [
+          "music",
+          "/ˈmjuːzɪk/",
+          "الموسيقى",
+          "I hear music.",
+          "أنا أسمع موسيقى.",
+        ],
+        [
+          "shapes",
+          "/ʃeɪps/",
+          "أشكال",
+          "I see colors and shapes.",
+          "أنا أرى ألواناً وأشكالاً.",
+        ],
+        [
+          "safe",
+          "/seɪf/",
+          "آمن",
+          "Our senses help us stay safe.",
+          "حواسنا تساعدنا على البقاء آمنين.",
+        ],
+        [
+          "amazing",
+          "/əˈmeɪzɪŋ/",
+          "رائع / مدهش",
+          "Our amazing senses help us.",
+          "حواسنا المدهشة تساعدنا.",
+        ],
+        [
+          "understand",
+          "/ˌʌndərˈstænd/",
+          "يفهم",
+          "Senses help us understand the world.",
+          "الحواس تساعدنا على فهم العالم.",
+        ],
+        [
+          "world",
+          "/wɜːrld/",
+          "العالم",
+          "The world around us.",
+          "العالم من حولنا.",
+        ],
+        [
+          "learn",
+          "/lɜːrn/",
+          "يتعلم",
+          "We learn about our senses.",
+          "نحن نتعلم عن حواسنا.",
+        ],
+        ["stay", "/steɪ/", "يبقى", "Stay safe.", "ابق آمنًا."],
+        [
+          "hard",
+          "/hɑːrd/",
+          "صلب / خشن",
+          "I touch hard things.",
+          "أنا ألمس أشياء صلبة.",
+        ],
+      ];
+
+      const conversation = [
+        [
+          "Ms. Mona",
+          "👩‍🏫",
+          "Good morning, children! What a beautiful day in the school garden.",
+          "صباح الخير يا أطفال! يا له من يوم رائع في حديقة المدرسة.",
+        ],
+        [
+          "Sami",
+          "👦",
+          "Good morning, Ms. Mona! What will we learn today?",
+          "صباح الخير يا أستاذة منى! ماذا سنتعلم اليوم؟",
+        ],
+        [
+          "Ms. Mona",
+          "👩‍🏫",
+          "Today, we'll learn about our amazing senses.",
+          "اليوم، سنتعلم عن حواسنا الرائعة.",
+        ],
+        [
+          "Sami",
+          "👦",
+          "What are the senses, Ms. Mona?",
+          "ما هي الحواس يا أستاذة منى؟",
+        ],
+        [
+          "Ms. Mona",
+          "👩‍🏫",
+          "Senses help us understand the world around us - like sight, hearing, and smell.",
+          "تساعدنا الحواس على فهم العالم من حولنا، مثل حاسة الإبصار وحاسة السمع والشم.",
+        ],
+        [
+          "Sami",
+          "👦",
+          "I can hear birds singing.",
+          "أستطيع أن أسمع تغريد الطيور.",
+        ],
+        [
+          "Ms. Mona",
+          "👩‍🏫",
+          "Yes! That's your sense of hearing. What else can we use?",
+          "حسنًا! هذه هي حاسة السمع. ماذا أيضًا يمكننا استخدامه؟",
+        ],
+        [
+          "Salma",
+          "👧",
+          "I can smell the flowers and see the colorful butterflies!",
+          "يمكنني شم الزهور ورؤية الفراشات الملونة!",
+        ],
+        [
+          "Ms. Mona",
+          "👩‍🏫",
+          "Excellent, Salma! Those are your senses of smell and sight. Senses also help us stay safe.",
+          "رائع يا سلمى! هذه هي حاسة الشم وحاسة الإبصار. تساعدنا الحواس أيضًا أن نبقى آمنين.",
+        ],
+        [
+          "Sami",
+          "👦",
+          "Ms. Mona, how do our senses help us stay safe?",
+          "يا أستاذة منى، كيف تساعدنا الحواس أن نبقى آمنين؟",
+        ],
+        [
+          "Ms. Mona",
+          "👩‍🏫",
+          "That's a great question, Sami! For example, if we smell smoke, we know there's a fire.",
+          "هذا سؤال رائع يا سامي! على سبيل المثال، إذا شممنا الدخان، نعرف أن هناك حريقًا.",
+        ],
+      ];
+
+      const listeningSentences = [
+        "I taste delicious food with my tongue.",
+        "I touch soft and hard things with my hands.",
+        "I smell flowers in the garden with my nose.",
+        "I hear music and voices with my ears.",
+        "I see colors and shapes with my eyes.",
+      ];
+
+      const readingText = `The five senses help us understand the world around us. We see shapes, colors and people with our eyes. We use our nose to smell the beautiful flowers. With our hands, we can touch things. We hear the birds singing with our ears. Our tongue lets us taste delicious food. Our senses help us stay safe. If we smell smoke, we know there's a fire.`;
+      const readingTextAr = `  تساعدنا الحواس الخمس على فهم العالم من حولنا. نحن نرى الأشكال والألوان والناس بأعيننا. ونستخدم أنفنا لشم الزهور الجميلة. وبأيدينا، يمكننا لمس الأشياء. كما نسمع غناء الطيور بآذاننا. ويسمح لنا لساننا بتذوق الطعام اللذيذ. حواسنا تساعدنا على البقاء آمنين؛ فإذا شممنا رائحة دخان، نعلم أن هناك حريقاً.  `;
+      const quizQuestions = [
+        {
+          q: "I can hear a loud ______ in the street.",
+          qAr: "يمكنني سماع ______ عالية في الشارع.",
+          options: ["noise", "smoke", "color", "shape"],
+          a: "noise",
+          ex: "We hear a loud noise.",
+          exAr: "نحن نسمع ضوضاء عالية.",
+        },
+        {
+          q: "Our amazing senses help us stay ______.",
+          qAr: "حواسنا المدهشة تساعدنا على البقاء ______.",
+          options: ["busy", "safe", "far", "slow"],
+          a: "safe",
+          ex: "Senses help us stay safe.",
+          exAr: "الحواس تساعدنا على البقاء آمنين.",
+        },
+        {
+          q: "Butterflies are ______. They have many bright colors.",
+          qAr: "الفراشات ______، فهي تمتلك الكثير من الألوان الزاهية.",
+          options: ["delicious", "hard", "colorful", "scary"],
+          a: "colorful",
+          ex: "Colorful means having many colors.",
+          exAr: "ملونة تعني امتلاك العديد من الألوان.",
+        },
+        {
+          q: "Can I ______ this red flower?",
+          qAr: "هل يمكنني أن ______ هذه الوردة الحمراء؟",
+          options: ["smell", "hear", "taste", "talk"],
+          a: "smell",
+          ex: "We can smell a flower.",
+          exAr: "يمكننا شم الوردة.",
+        },
+        {
+          q: "I ______ food with my tongue.",
+          qAr: "أنا ______ الطعام بلساني.",
+          options: ["see", "hear", "taste", "touch"],
+          a: "taste",
+          ex: "We taste food with our tongue.",
+          exAr: "نحن نتذوق الطعام بلساننا.",
+        },
+        {
+          q: "I can ______ soft things with my fingers.",
+          qAr: "يمكنني ______ الأشياء الناعمة بأصابعي.",
+          options: ["smell", "hear", "see", "touch"],
+          a: "touch",
+          ex: "We touch things with our hands or fingers.",
+          exAr: "نحن نلمس الأشياء بأيدينا أو أصابعنا.",
+        },
+        {
+          q: "Our ______ help us stay safe and learn.",
+          qAr: "______ تساعدنا على البقاء آمنين والتعلم.",
+          options: ["books", "neighbors", "senses", "toys"],
+          a: "senses",
+          ex: "Our senses help us understand and stay safe.",
+          exAr: "حواسنا تساعدنا على الفهم والبقاء آمنين.",
+        },
+        {
+          q: "I ______ with my eyes.",
+          qAr: "أنا ______ بعيني.",
+          options: ["hear", "taste", "smell", "see"],
+          a: "see",
+          ex: "We see with our eyes.",
+          exAr: "نحن نرى بأعيننا.",
+        },
+        {
+          q: "If we smell smoke, we know there's a ______.",
+          qAr: "إذا شَمَمْنا دخاناً، نعلم أن هناك ______.",
+          options: ["tree", "flower", "fire", "bird"],
+          a: "fire",
+          ex: "Smoke can tell us there is a fire.",
+          exAr: "الدخان يمكن أن يخبرنا بوجود حريق.",
+        },
+        {
+          q: "The opposite of safe is ______.",
+          qAr: "عكس كلمة آمن (safe) هو ______.",
+          options: ["healthy", "dangerous", "great", "huge"],
+          a: "dangerous",
+          ex: "Dangerous is the opposite of safe.",
+          exAr: "خطير هي عكس آمن.",
+        },
+        {
+          q: "The word amazing means ______.",
+          qAr: "كلمة مدهش (amazing) تعني ______.",
+          options: ["wonderful", "tired", "free", "sad"],
+          a: "wonderful",
+          ex: "Amazing means wonderful or excellent.",
+          exAr: "مدهش تعني رائع أو ممتاز.",
+        },
+        {
+          q: "We use our ______ to smell flowers.",
+          qAr: "نحن نستخدم ______ لشم الزهور.",
+          options: ["eyes", "nose", "ears", "tongue"],
+          a: "nose",
+          ex: "We smell with our nose.",
+          exAr: "نحن نشم بأنفنا.",
+        },
+      ];
+
+      const listeningQuestions = [
+        {
+          q: "What do I use to taste food?",
+          qAr: "ماذا أستخدم لتذوق الطعام؟",
+          options: ["eyes", "ears", "tongue", "nose"],
+          a: "tongue",
+          ex: "We taste with our tongue.",
+          exAr: "نحن نتذوق بلساننا.",
+        },
+        {
+          q: "What do I use to touch soft things?",
+          qAr: "ماذا أستخدم للمس الأشياء الناعمة؟",
+          options: ["hands", "nose", "eyes", "ears"],
+          a: "hands",
+          ex: "We touch with our hands.",
+          exAr: "نحن نلمس بأيدينا.",
+        },
+        {
+          q: "Where do I smell flowers?",
+          qAr: "أين أشم الزهور؟",
+          options: [
+            "in the garden",
+            "in the classroom",
+            "in the kitchen",
+            "in the street",
+          ],
+          a: "in the garden",
+          ex: "The sentence says: I smell flowers in the garden.",
+          exAr: "الجملة تقول: أشم الزهور في الحديقة.",
+        },
+        {
+          q: "What do I hear with my ears?",
+          qAr: "ماذا أسمع بأذني؟",
+          options: ["colors", "music and voices", "shapes", "flowers"],
+          a: "music and voices",
+          ex: "We hear music and voices with our ears.",
+          exAr: "نحن نسمع الموسيقى والأصوات بأذاننا.",
+        },
+        {
+          q: "What do I see with my eyes?",
+          qAr: "ماذا أرى بعيني؟",
+          options: ["food", "smoke", "colors and shapes", "voices"],
+          a: "colors and shapes",
+          ex: "We see colors and shapes with our eyes.",
+          exAr: "نحن نرى الألوان والأشكال بأعيننا.",
+        },
+      ];
+
+      const readingQuestions = [
+        {
+          q: "We use our ______ to see shapes and colors.",
+          qAr: "نحن نستخدم ______ لرؤية الأشكال والألوان.",
+          options: ["nose", "eyes", "hands", "tongue"],
+          a: "eyes",
+          ex: "The text says we see shapes and colors with our eyes.",
+          exAr: "النص يقول إننا نرى الأشكال والألوان بأعيننا.",
+        },
+        {
+          q: "Which sense helps us smell flowers?",
+          qAr: "أي حاسة تساعدنا على شم الزهور؟",
+          options: ["sight", "touch", "smell", "hearing"],
+          a: "smell",
+          ex: "We use our sense of smell to smell flowers.",
+          exAr: "نحن نستخدم حاسة الشم لشم الزهور.",
+        },
+        {
+          q: "Which body part do we use to taste food?",
+          qAr: "أي جزء من الجسم نستخدمه لتذوق الطعام؟",
+          options: ["ears", "eyes", "tongue", "nose"],
+          a: "tongue",
+          ex: "Our tongue lets us taste delicious food.",
+          exAr: "لساننا يتيح لنا تذوق الطعام اللذيذ.",
+        },
+        {
+          q: "True or False: Our senses help us stay safe.",
+          qAr: "صواب أم خطأ: حواسنا تساعدنا على البقاء آمنين.",
+          options: ["True", "False"],
+          a: "True",
+          ex: "The text says our senses help us stay safe.",
+          exAr: "النص يقول إن حواسنا تساعدنا على البقاء آمنين.",
+        },
+        {
+          q: "If we smell smoke, we know there is a ______.",
+          qAr: "إذا شَمَمْنا دخاناً، نعلم أن هناك ______.",
+          options: ["flower", "fire", "bird", "butterfly"],
+          a: "fire",
+          ex: "Smoke can tell us there is a fire.",
+          exAr: "الدخان يمكن أن يخبرنا بوجود حريق.",
+        },
+      ];
+
+      const examQuestions = [
+        {
+          section: "Vocabulary",
+          q: "I can hear a loud ______ in the street.",
+          options: ["noise", "smoke", "color", "shape"],
+          a: "noise",
+          ex: "A loud sound is a noise.",
+        },
+        {
+          section: "Vocabulary",
+          q: "Butterflies are ______.",
+          options: ["hard", "colorful", "scary", "delicious"],
+          a: "colorful",
+          ex: "Butterflies can have many bright colors.",
+        },
+        {
+          section: "Vocabulary",
+          q: "We taste food with our ______.",
+          options: ["nose", "tongue", "ears", "eyes"],
+          a: "tongue",
+          ex: "The tongue helps us taste.",
+        },
+        {
+          section: "Vocabulary",
+          q: "We smell flowers with our ______.",
+          options: ["hands", "ears", "nose", "eyes"],
+          a: "nose",
+          ex: "We smell with our nose.",
+        },
+        {
+          section: "Vocabulary",
+          q: "The opposite of safe is ______.",
+          options: ["dangerous", "excellent", "soft", "beautiful"],
+          a: "dangerous",
+          ex: "Dangerous is the opposite of safe.",
+        },
+        {
+          section: "Vocabulary",
+          q: "The word amazing means ______.",
+          options: ["wonderful", "sad", "tired", "small"],
+          a: "wonderful",
+          ex: "Amazing means wonderful.",
+        },
+        {
+          section: "Vocabulary",
+          q: "______ means not hard.",
+          options: ["soft", "loud", "safe", "colorful"],
+          a: "soft",
+          ex: "Soft means not hard.",
+        },
+        {
+          section: "Vocabulary",
+          q: "We hear music and ______.",
+          options: ["shapes", "voices", "colors", "flowers"],
+          a: "voices",
+          ex: "We hear music and voices with our ears.",
+        },
+        {
+          section: "Vocabulary",
+          q: "We see colors and ______.",
+          options: ["shapes", "smoke", "voices", "food"],
+          a: "shapes",
+          ex: "We see colors and shapes with our eyes.",
+        },
+        {
+          section: "Vocabulary",
+          q: "We smell ______ in the garden.",
+          options: ["flowers", "voices", "music", "shapes"],
+          a: "flowers",
+          ex: "We can smell flowers in the garden.",
+        },
+        {
+          section: "Choose",
+          q: "I use my sense of ______ to listen to music.",
+          options: ["smell", "sight", "hearing", "touch"],
+          a: "hearing",
+          ex: "Hearing lets us listen to music.",
+        },
+        {
+          section: "Choose",
+          q: "There is a ______. Look at the dark smoke.",
+          options: ["fire", "noise", "match", "rain"],
+          a: "fire",
+          ex: "Smoke can indicate a fire.",
+        },
+        {
+          section: "Choose",
+          q: "This soup is hot; it hurts my ______.",
+          options: ["tongue", "nose", "neck", "feet"],
+          a: "tongue",
+          ex: "The tongue can feel taste and heat.",
+        },
+        {
+          section: "Choose",
+          q: "______ a beautiful day in the school garden!",
+          options: ["Where", "What", "Which", "Who"],
+          a: "What",
+          ex: "The expression is: What a beautiful day!",
+        },
+        {
+          section: "Choose",
+          q: "It's important to learn the five senses ______.",
+          options: ["off", "in", "about", "to"],
+          a: "about",
+          ex: "We say: learn about the five senses.",
+        },
+        {
+          section: "Choose",
+          q: "I hear ______ my ears.",
+          options: ["on", "with", "of", "off"],
+          a: "with",
+          ex: "We hear with our ears.",
+        },
+        {
+          section: "Choose",
+          q: "I ______ with my eyes.",
+          options: ["hear", "taste", "smell", "see"],
+          a: "see",
+          ex: "We see with our eyes.",
+        },
+        {
+          section: "Choose",
+          q: "We use our hands to ______ things.",
+          options: ["hear", "touch", "smell", "see"],
+          a: "touch",
+          ex: "We touch with our hands.",
+        },
+        {
+          section: "Choose",
+          q: "Senses help us understand the world ______ us.",
+          options: ["under", "around", "into", "after"],
+          a: "around",
+          ex: "The phrase is: the world around us.",
+        },
+        {
+          section: "Choose",
+          q: "If we smell smoke, we know there's a ______.",
+          options: ["tree", "flower", "fire", "bird"],
+          a: "fire",
+          ex: "Smoke can tell us there is a fire.",
+        },
+        {
+          section: "True / False",
+          q: "Ms. Mona is our math teacher.",
+          options: ["True", "False"],
+          a: "False",
+          ex: "Ms. Mona is the English teacher in this lesson.",
+        },
+        {
+          section: "True / False",
+          q: "We will learn about our houses today.",
+          options: ["True", "False"],
+          a: "False",
+          ex: "We learn about our amazing senses.",
+        },
+        {
+          section: "True / False",
+          q: "Senses help us understand the world around us.",
+          options: ["True", "False"],
+          a: "True",
+          ex: "This is one of the main ideas of the lesson.",
+        },
+        {
+          section: "True / False",
+          q: "We use our ears to hear.",
+          options: ["True", "False"],
+          a: "True",
+          ex: "We hear with our ears.",
+        },
+        {
+          section: "True / False",
+          q: "We use our nose to taste food.",
+          options: ["True", "False"],
+          a: "False",
+          ex: "We use our tongue to taste food.",
+        },
+        {
+          section: "Reading",
+          q: "We see shapes, colors and people with our ______.",
+          options: ["eyes", "nose", "hands", "ears"],
+          a: "eyes",
+          ex: "The reading text says we see with our eyes.",
+        },
+        {
+          section: "Reading",
+          q: "We use our nose to smell the beautiful ______.",
+          options: ["music", "flowers", "voices", "shapes"],
+          a: "flowers",
+          ex: "The text says we smell beautiful flowers.",
+        },
+        {
+          section: "Reading",
+          q: "We hear the birds ______ with our ears.",
+          options: ["sleeping", "singing", "touching", "smelling"],
+          a: "singing",
+          ex: "The text says: We hear the birds singing.",
+        },
+        {
+          section: "Reading",
+          q: "Our tongue lets us ______ delicious food.",
+          options: ["see", "hear", "taste", "touch"],
+          a: "taste",
+          ex: "The tongue lets us taste food.",
+        },
+        {
+          section: "Reading",
+          q: "If we smell smoke, we know there is a ______.",
+          options: ["fire", "garden", "butterfly", "flower"],
+          a: "fire",
+          ex: "Smoke can indicate a fire.",
+        },
+        {
+          section: "Conversation",
+          q: "What will the children learn today?",
+          options: ["houses", "our amazing senses", "math", "animals"],
+          a: "our amazing senses",
+          ex: "Ms. Mona says they will learn about their amazing senses.",
+        },
+        {
+          section: "Conversation",
+          q: "What can Sami hear?",
+          options: ["flowers", "birds singing", "colors", "smoke"],
+          a: "birds singing",
+          ex: "Sami says he can hear birds singing.",
+        },
+        {
+          section: "Conversation",
+          q: "What can Salma smell?",
+          options: ["flowers", "music", "shapes", "noise"],
+          a: "flowers",
+          ex: "Salma says she can smell the flowers.",
+        },
+        {
+          section: "Conversation",
+          q: "What can Salma see?",
+          options: ["smoke", "colorful butterflies", "voices", "food"],
+          a: "colorful butterflies",
+          ex: "She can see colorful butterflies.",
+        },
+        {
+          section: "Conversation",
+          q: "Why do senses help us stay safe?",
+          options: [
+            "They help us notice danger.",
+            "They make food.",
+            "They teach math.",
+            "They make butterflies.",
+          ],
+          a: "They help us notice danger.",
+          ex: "For example, smelling smoke can tell us about a fire.",
+        },
+        {
+          section: "Listening",
+          q: "I taste delicious food with my ______.",
+          options: ["tongue", "hands", "nose", "eyes"],
+          a: "tongue",
+          ex: "Listening script sentence 1.",
+        },
+        {
+          section: "Listening",
+          q: "I touch soft and hard things with my ______.",
+          options: ["ears", "hands", "nose", "tongue"],
+          a: "hands",
+          ex: "Listening script sentence 2.",
+        },
+        {
+          section: "Listening",
+          q: "I smell flowers in the ______.",
+          options: ["garden", "street", "school bus", "classroom"],
+          a: "garden",
+          ex: "Listening script sentence 3.",
+        },
+        {
+          section: "Listening",
+          q: "I hear music and ______ with my ears.",
+          options: ["voices", "shapes", "colors", "flowers"],
+          a: "voices",
+          ex: "Listening script sentence 4.",
+        },
+        {
+          section: "Listening",
+          q: "I see colors and ______ with my eyes.",
+          options: ["shapes", "voices", "music", "smoke"],
+          a: "shapes",
+          ex: "Listening script sentence 5.",
+        },
+      ];
+
+      const listeningExamText = `
+         Ms. Mona is our science teacher.
+    We will learn about amazing senses today.
+    Senses help us understand the world around us.
+    Our senses are like sight, hearing and smell.
+    `;
+
+      function save() {
+        localStorage.setItem(stateKey, JSON.stringify(state));
+        updateProgress();
+      }
+      function speak(text) {
+        if (!state.sound || !("speechSynthesis" in window)) {
+          toast("🔇 Sound is off or unavailable.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.82;
+        u.pitch = 1;
+        window.speechSynthesis.speak(u);
+      }
+      function stopSpeak() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      }
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+      }
+      function section(id) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.toggle("active", s.id === id));
+        document
+          .querySelectorAll("[data-section]")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.section === id),
+          );
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (id === "learn") state.completed.learn = true;
+        if (id === "conversation") state.completed.conversation = true;
+        if (id === "listening") state.completed.listening = true;
+        if (id === "reading") state.completed.reading = true;
+        save();
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-section]");
+        if (b) {
+          e.preventDefault();
+          section(b.dataset.section);
+        }
+      });
+
+      function updateProgress() {
+        const keys = ["learn", "conversation", "listening", "reading", "quiz"];
+        const done = keys.filter((k) => state.completed[k]).length;
+        const pct = Math.round((done / keys.length) * 100);
+        document.getElementById("homeProgressBar").style.width = pct + "%";
+        document.getElementById("homeProgressPercent").textContent = pct + "%";
+        document.getElementById("homeProgressText").textContent =
+          pct + "% complete (مكتمل)";
+        const labels = {
+          learn: "Learn",
+          conversation: "Conversation",
+          listening: "Listening",
+          reading: "Reading",
+          quiz: "Quiz",
+        };
+        document.getElementById("homeProgressItems").innerHTML = keys
+          .map(
+            (k) =>
+              `<span class="progress-pill ${state.completed[k] ? "done" : ""}">${state.completed[k] ? "✓" : "○"} ${labels[k]}</span>`,
+          )
+          .join("");
+      }
+      function renderSenses() {
+        document.getElementById("senseGrid").innerHTML = senses
+          .map(
+            (s) => `
+    <article class="sense-card">
+      <div class="sense-icon">${s.icon}</div><h3>${s.name}</h3>
+      <div class="pron">${s.pron}</div><div class="arabic">${s.arabic}</div>
+      <p><span class="pill">${s.body}</span> → <span class="pill">${s.action}</span></p>
+      <p class="example">${s.example}</p>
+      <p class="example">${s.exampleAr}</p>
+      <button class="speak-btn" data-speak="${escapeAttr(s.name)}">🔊 Listen</button>
+      <button class="speak-btn" data-speak="${escapeAttr(s.example)}">🔊 Sentence</button>
+    </article>`,
+          )
+          .join("");
+      }
+      function renderVocab() {
+        document.getElementById("vocabGrid").innerHTML = vocabulary
+          .map(
+            (v) => `
+    <article class="vocab-card">
+      <strong>${v[0]}</strong><small>${v[1]}</small><div class="v-ar">${v[2]}</div>
+      <small>${v[3]}</small><small>${v[4]}</small><button class="speak-btn" data-speak="${escapeAttr(v[0])}">🔊 Listen</button>
+    </article>`,
+          )
+          .join("");
+      }
+      function renderMatch() {
+        const left = senses
+          .map(
+            (s) =>
+              `<button class="match-item" data-match-sense="${s.name}">${s.icon} ${s.name}</button>`,
+          )
+          .join("");
+        const shuffled = [...senses]
+          .sort(() => Math.random() - 0.5)
+          .map(
+            (s) =>
+              `<button class="match-item" data-match-body="${s.body}">🖐️ ${s.body}</button>`,
+          )
+          .join("");
+        document.getElementById("matchGame").innerHTML =
+          `<div class="match-board"><div class="match-list">${left}</div><div class="match-list">${shuffled}</div></div><div id="matchFeedback" class="match-feedback">Choose a sense.</div>`;
+        let selected = null,
+          matched = new Set();
+        document.querySelectorAll("[data-match-sense]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            if (matched.has(btn.dataset.matchSense)) return;
+            document
+              .querySelectorAll("[data-match-sense]")
+              .forEach((x) => x.classList.remove("selected"));
+            btn.classList.add("selected");
+            selected = btn.dataset.matchSense;
+          }),
+        );
+        document.querySelectorAll("[data-match-body]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            if (!selected) return;
+            const s = senses.find((x) => x.name === selected);
+            const f = document.getElementById("matchFeedback");
+            if (s.body === btn.dataset.matchBody) {
+              matched.add(selected);
+              document
+                .querySelector(`[data-match-sense="${CSS.escape(selected)}"]`)
+                .classList.add("matched");
+              btn.classList.add("matched");
+              f.textContent = "✅ Correct! Great job!";
+              f.style.color = "var(--green)";
+              selected = null;
+              if (matched.size === senses.length) {
+                f.textContent = "🎉 Excellent! You matched all five senses!";
+              }
+            } else {
+              f.textContent = "❌ Try again! Think about the body part.";
+              f.style.color = "var(--red)";
+            }
+          }),
+        );
+      }
+      function escapeAttr(s) {
+        return s
+          .replaceAll("&", "&amp;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+      function renderConversation() {
+        let i = 0;
+        const roleBtns = ["Ms. Mona", "Sami", "Salma"];
+        document.getElementById("roleButtons").innerHTML = roleBtns
+          .map(
+            (r, idx) =>
+              `<button class="role-btn ${idx === 0 ? "active" : ""}" data-role="${r}">${r}</button>`,
+          )
+          .join("");
+        function show() {
+          const x = conversation[i];
+          document.getElementById("conversationCharacter").textContent = x[1];
+          document.getElementById("conversationRole").textContent = x[0];
+          document.getElementById("conversationEnglish").textContent = x[2];
+          document.getElementById("conversationArabic").textContent = x[3];
+          document.getElementById("convCounter").textContent =
+            `${i + 1} / ${conversation.length}`;
+        }
+        document.getElementById("convPrev").onclick = () => {
+          i = (i - 1 + conversation.length) % conversation.length;
+          show();
+        };
+        document.getElementById("convNext").onclick = () => {
+          i = (i + 1) % conversation.length;
+          show();
+        };
+        document.getElementById("conversationSpeak").onclick = () =>
+          speak(conversation[i][2]);
+        document.getElementById("conversationStop").onclick = stopSpeak;
+        document.querySelectorAll("[data-role]").forEach((b) =>
+          b.addEventListener("click", () => {
+            document
+              .querySelectorAll("[data-role]")
+              .forEach((x) => x.classList.remove("active"));
+            b.classList.add("active");
+            const role = b.dataset.role;
+            document.getElementById("roleLines").innerHTML = conversation
+              .filter((x) => x[0] === role)
+              .map(
+                (x) =>
+                  `<button class="role-line" data-speak="${escapeAttr(x[2])}">${x[2]}</button>`,
+              )
+              .join("");
+            document
+              .querySelectorAll(".role-line")
+              .forEach((x) => (x.onclick = () => speak(x.textContent)));
+          }),
+        );
+        document.querySelector('[data-role="Ms. Mona"]').click();
+        show();
+      }
+      function renderInteractiveQuestions(
+        containerId,
+        questions,
+        onDone,
+        options = {},
+      ) {
+        const c = document.getElementById(containerId);
+
+        let score = 0;
+        let answered = 0;
+
+        c.innerHTML = questions
+          .map(
+            (x, i) => `
+      <article class="question-card" data-q="${i}">
+
+        <div class="question-number">
+          Question ${i + 1} / ${questions.length}
+        </div>
+
+        ${
+          options.listening
+            ? `
+            <button
+              class="primary-btn"
+              data-listen="${escapeAttr(options.sentences[i])}">
+              🔊 Listen
+            </button>
+            `
+            : ""
+        }
+
+        <div class="question-text">
+          ${x.q}
+        </div>
+
+        ${
+          x.qAr
+            ? `
+            <div class="question-textAr">
+              ${x.qAr}
+            </div>
+            `
+            : ""
+        }
+
+        <div class="options">
+          ${x.options
+            .map(
+              (o) => `
+                <button
+                  class="option"
+                  data-answer="${escapeAttr(o)}">
+                  ${o}
+                </button>
+              `,
+            )
+            .join("")}
+        </div>
+
+        <div class="feedback" hidden></div>
+
+      </article>
+      `,
+          )
+          .join("");
+
+        // Listening buttons
+        if (options.listening) {
+          c.querySelectorAll("[data-listen]").forEach((b) => {
+            b.onclick = () => speak(b.dataset.listen);
+          });
+        }
+
+        c.querySelectorAll(".question-card").forEach((card, i) => {
+          card.querySelectorAll(".option").forEach((btn) => {
+            btn.onclick = () => {
+              if (card.dataset.answered) return;
+
+              card.dataset.answered = "1";
+              answered++;
+
+              const ok = btn.dataset.answer === questions[i].a;
+
+              if (ok) score++;
+
+              card.querySelectorAll(".option").forEach((o) => {
+                if (o.dataset.answer === questions[i].a) {
+                  o.classList.add("correct");
+                }
+              });
+
+              if (!ok) {
+                btn.classList.add("wrong");
+              }
+
+              const f = card.querySelector(".feedback");
+
+              f.hidden = false;
+
+              f.className = "feedback " + (ok ? "ok" : "bad");
+
+              f.innerHTML = `
+          ${ok ? "✅ Correct!" : "❌ Try again!"}
+
+          <div>
+            ${questions[i].ex || ""}
+          </div>
+
+          ${
+            questions[i].exAr
+              ? `
+              <div class="arabic">
+                ${questions[i].exAr}
+              </div>
+              `
+              : ""
+          }
+        `;
+
+              if (answered === questions.length) {
+                onDone(score, questions.length);
+              }
+            };
+          });
+        });
+      }
+      function renderListening() {
+        document.getElementById("listeningQuiz").innerHTML = `
+    <div class="listen-intro question-card">
+
+      <p>
+        🔊 Listen to each sentence before answering.
+      </p>
+
+      <p class="arabic">
+        استمع إلى كل جملة قبل الإجابة.
+      </p>
+
+    </div>
+
+    <div id="listeningQuestions"></div>
+
+    <div id="listeningScore"></div>
+  `;
+
+        renderInteractiveQuestions(
+          "listeningQuestions",
+          listeningQuestions,
+          (s, total) => {
+            document.getElementById("listeningScore").innerHTML = `
+        <div class="score-card">
+
+          <div class="score-number">
+            ${s}/${total}
+          </div>
+
+          <h3>
+            ${scoreMessage(s, total)}
+          </h3>
+
+        </div>
+      `;
+          },
+          {
+            listening: true,
+            sentences: listeningSentences,
+          },
+        );
+      }
+      function scoreMessage(s, t) {
+        const p = (s / t) * 100;
+        return p >= 90
+          ? "🏆 Excellent!"
+          : p >= 80
+            ? "⭐ Very Good!"
+            : p >= 70
+              ? "👍 Good!"
+              : "💪 Let's practice again!";
+      }
+      function renderReading() {
+        const words = readingText.split(/(\s+)/);
+        document.getElementById("readingText").innerHTML = `<p>
+            ${words.map((w) => (/^\s+$/.test(w) ? w : `<button class="word" data-speak="${escapeAttr(w.replace(/[.,]/g, ""))}">${w}</button>`)).join("")}
+            </p>
+            <p>
+              ${readingTextAr}
+            </p>
+          `;
+        document
+          .querySelectorAll(".word")
+          .forEach((b) => (b.onclick = () => speak(b.dataset.speak)));
+        document.getElementById("readAloud").onclick = () => speak(readingText);
+        renderInteractiveQuestions("readingQuiz", readingQuestions, () => {});
+      }
+      function renderQuiz() {
+        document.getElementById("quizContainer").innerHTML =
+          `<div class="quiz-intro question-card"><h3>🎮 Pop Quiz</h3><p>Answer all questions. Your score is saved.</p></div><div id="popQuestions"></div><div id="quizScore"></div>`;
+        renderInteractiveQuestions(
+          "popQuestions",
+          quizQuestions,
+          (s, total) => {
+            state.quizScore = Math.round((s / total) * 100);
+            state.completed.quiz = true;
+            save();
+            document.getElementById("quizScore").innerHTML =
+              `<div class="score-card"><div class="score-number">${s}/${total}</div><p>${Math.round((s / total) * 100)}%</p><h3>${scoreMessage(s, total)}</h3><button class="primary-btn" onclick="section('revision')">🔄 Review Again</button></div>`;
+          },
+        );
+      }
+      function renderRevision() {
+        document.getElementById("revisionContent").innerHTML = `
+  <div class="revision-grid">${senses
+    .map(
+      (s) => `<article class="revision-card">
+    <div class="big">${s.icon}</div>
+    <strong>${s.name}</strong>
+    <p>${s.body}</p>
+    <p>→ ${s.action}</p>
+    <button class="speak-btn" data-speak="${escapeAttr(s.example)}">🔊</button>
+    </article>
+    `,
+    )
+    .join("")}
+    </div>
+  <div class="important-box"><h3>⭐ Important for the Exam</h3><ul>
+    <li>We see with our eyes.</li><li>We hear with our ears.</li><li>We smell with our nose.</li><li>We taste with our tongue.</li><li>We touch with our hands.</li><li>Senses help us understand the world around us.</li><li>Senses help us stay safe.</li><li>If we smell smoke, we know there's a fire.</li>
+  </ul></div>
+  <div class="writing-box" style="margin-top:22px"><h3>✍️ Writing Practice</h3><p>Write four sentences about <b>Our Senses</b>.</p><p class="mini-note">Try to use: see • hear • smell • taste • touch</p><textarea id="writingText" placeholder="Write your four sentences here..."></textarea><button id="checkWriting" class="primary-btn">Check My Writing</button><div id="writingFeedback" class="writing-feedback"></div></div>`;
+        document.getElementById("checkWriting").onclick = () => {
+          const v = document.getElementById("writingText").value.trim();
+          const count = v
+            .split(/[.!?]+/)
+            .map((x) => x.trim())
+            .filter(Boolean).length;
+          document.getElementById("writingFeedback").textContent =
+            count >= 4
+              ? "🌟 Great! You wrote four or more sentences."
+              : "💪 Good start! Try to write four complete sentences.";
+        };
+      }
+      let examTimer = null;
+      function startExam() {
+        const area = document.getElementById("examArea");
+        document.getElementById("examIntro").classList.add("hidden");
+        area.classList.remove("hidden");
+        let remaining = 30 * 60;
+        area.innerHTML = `<div class="exam-header"><strong>🏆 Final Exam</strong><span id="examCount">40 questions</span><span class="timer" id="examTimer">30:00</span></div>
+  <div id="examQuestions"></div><div class="writing-box"><h3>✍️ Part 8 – Writing</h3><p>Write four sentences about <b>Our Senses</b>.</p><textarea id="examWriting" placeholder="Write four sentences..."></textarea></div>
+  <div class="submit-wrap"><button id="submitExam" class="primary-btn big-btn">🏁 Submit Exam</button></div><div id="examResult"></div>`;
+        document.getElementById("examQuestions").innerHTML = examQuestions
+          .map(
+            (x, i) => `
+    <article class="exam-question"><div class="question-number">${
+      x.section === "True / False"
+        ? `
+      <div class="listening-box">
+        <button
+          type="button"
+          class="primary-btn listen-exam-btn"
+          data-listening="true">
+          🔊 Listen
+        </button>
+
+        <p class="mini-note">
+          Listen carefully before answering.
+        </p>
+
+        <p class="arabic">
+          استمع جيدًا قبل الإجابة.
+        </p>
+      </div>
+    `
+        : x.section
+    } • Question ${i + 1}</div><div class="q-text">${x.q}</div><div class="exam-options">${x.options.map((o) => `<label class="exam-option"><input type="radio" name="q${i}" value="${escapeAttr(o)}"> ${o}</label>`).join("")}</div></article>`,
+          )
+          .join("");
+
+        document.querySelectorAll(".listen-exam-btn").forEach((btn) => {
+          btn.onclick = () => {
+            speak(listeningExamText);
+          };
+        });
+        examTimer = setInterval(() => {
+          remaining--;
+          if (remaining <= 0) {
+            clearInterval(examTimer);
+            submitExam();
+          }
+          const m = String(Math.floor(remaining / 60)).padStart(2, "0"),
+            s = String(remaining % 60).padStart(2, "0");
+          const el = document.getElementById("examTimer");
+          if (el) el.textContent = `${m}:${s}`;
+        }, 1000);
+        document.getElementById("submitExam").onclick = submitExam;
+      }
+      function submitExam() {
+        if (!document.getElementById("examQuestions")) return;
+        clearInterval(examTimer);
+        let score = 0,
+          wrong = [];
+        examQuestions.forEach((x, i) => {
+          const picked = document.querySelector(`input[name="q${i}"]:checked`);
+          const val = picked ? picked.value : null;
+          if (val === x.a) score++;
+          else
+            wrong.push({
+              i: i + 1,
+              q: x.q,
+              your: val || "No answer",
+              correct: x.a,
+              ex: x.ex,
+            });
+        });
+        state.examScore = score;
+        state.bestExam = Math.max(state.bestExam || 0, score);
+        save();
+        const percent = Math.round((score / examQuestions.length) * 100);
+        const writing = document.getElementById("examWriting").value.trim();
+        const sentences = writing
+          .split(/[.!?]+/)
+          .map((x) => x.trim())
+          .filter(Boolean).length;
+        document.getElementById("examResult").innerHTML =
+          `<div class="result-banner"><div>🎉 Exam Result</div><div class="big-result">${score} / ${examQuestions.length}</div><h3>${percent}% • ${scoreMessage(score, examQuestions.length)}</h3><p>Writing: ${sentences >= 4 ? "✅ Four or more sentences" : "💪 Try to write four complete sentences."}</p></div>
+  <div class="wrong-list"><h3>Questions to Review</h3>${wrong.length ? wrong.map((w) => `<div class="wrong-item"><b>Question ${w.i}:</b> ${w.q}<br>❌ Your answer: ${w.your}<br>✅ Correct: ${w.correct}<br><span class="mini-note">${w.ex}</span></div>`).join("") : "<p>🏆 Perfect! You answered every objective question correctly.</p>"}</div>`;
+        document.getElementById("submitExam").disabled = true;
+        document.getElementById("submitExam").textContent = "Exam Submitted ✓";
+        toast("🏆 Your exam has been saved.");
+        window.scrollTo({
+          top: document.getElementById("examResult").offsetTop - 90,
+          behavior: "smooth",
+        });
+      }
+      document.getElementById("startExam").onclick = startExam;
+      document.getElementById("soundToggle").onclick = () => {
+        state.sound = !state.sound;
+        document.getElementById("soundToggle").textContent = state.sound
+          ? "🔊"
+          : "🔇";
+        save();
+        toast(state.sound ? "🔊 Sound on" : "🔇 Sound off");
+      };
+      document.getElementById("resetProgress").onclick = () => {
+        if (confirm("Reset all saved progress and scores?")) {
+          state = structuredClone(defaultState);
+          save();
+          location.reload();
+        }
+      };
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-speak]");
+        if (b) speak(b.dataset.speak);
+      });
+
+      renderSenses();
+      renderVocab();
+      renderMatch();
+      renderConversation();
+      renderListening();
+      renderReading();
+      renderQuiz();
+      renderRevision();
+      updateProgress();
+      document.getElementById("soundToggle").textContent = state.sound
+        ? "🔊"
+        : "🔇";
+    </script>
+  </body>
+</html>
